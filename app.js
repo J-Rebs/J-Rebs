@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nyc: {
         tag: "COMPUTER SCIENCE",
         title: "New York, NY",
-        text: "M.S. in Computer Science at Columbia University and Contract Engineer. Transitioned from financial systems to digital cloud architecture. Built backend data ingestion pipelines, contributed to open-source environmental simulation tools at Columbia DESDR, and learned to translate raw data flows into intelligible systems.",
+        text: "M.S. in Computer Science at Columbia University and Contract Engineer. Transitioned from financial systems to digital cloud architecture. Built backend data ingestion pipelines, contributed to environmental simulation tools at Columbia DESDR, and learned to translate raw data flows into intelligible systems.",
         meta: "<svg class='icon'><use href='#i-gradcap'/></svg> Systems of Digital Architecture"
       },
       dallas: {
