@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joseph Rebagliati | Software Engineer</title>
+  <meta name="description"
+    content="Software Engineer specializing in resilient systems, high-throughput AWS APIs, event-driven pipelines, and observable infrastructure.">
+  <meta name="theme-color" content="#faf7f2">
+
+  <!-- Social sharing previews -->
+  <meta property="og:title" content="Joseph Rebagliati | Software Engineer">
+  <meta property="og:description"
+    content="Software Engineer specializing in AI driven development for compliance-critical APIs, event-driven messaging, and cloud services processing millions of monthly transactions.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Joseph Rebagliati | Software Engineer">
+  <meta name="twitter:description"
+    content="Software Engineer specializing in AI driven development for compliance-critical APIs, event-driven messaging, and cloud services processing millions of monthly transactions.">
+
+  <!-- Split-flap style favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23204060'/%3E%3Crect x='0' y='31' width='64' height='2' fill='%23faf7f2' opacity='0.4'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+
+  <!-- Modern Editorial Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- D3.js and TopoJSON CDN for realistic globe -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script src="land-110m.js"></script>
+  <link rel="stylesheet" href="index.css?v=20261204">
+</head>
+
+<body>
+
+  <!-- Inline SVG icon sprite (replaces emoji throughout the site) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+    <symbol id="i-coffee" viewBox="0 0 24 24">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+      <path d="M6 2v2"/><path d="M10 2v2"/><path d="M14 2v2"/>
+    </symbol>
+    <symbol id="i-snake" viewBox="0 0 24 24">
+      <circle cx="17.2" cy="6.2" r="2.2"/>
+      <path d="M15.5 7.2C11 9 5.5 9.6 5.5 12.6s4.5 2.9 4.5 4.9-2.8 3.7-6.5 3.3"/>
+      <path d="M19.6 6.2h1.8"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m16 18 6-6-6-6"/>
+      <path d="m8 6-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8" ry="3"/>
+      <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+      <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+      <polyline points="2 17 12 22 22 17"/>
+      <polyline points="2 12 12 17 22 12"/>
+    </symbol>
+    <symbol id="i-lambda" viewBox="0 0 24 24">
+      <path d="M11 3 5 21"/>
+      <path d="M9.5 3h4"/>
+      <path d="M7.7 13 17 21"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </symbol>
+    <symbol id="i-server" viewBox="0 0 24 24">
+      <rect x="2" y="2" width="20" height="8" rx="2"/>
+      <rect x="2" y="14" width="20" height="8" rx="2"/>
+      <path d="M6 6h.01"/><path d="M6 18h.01"/>
+    </symbol>
+    <symbol id="i-stream" viewBox="0 0 24 24">
+      <circle cx="12" cy="3.5" r="1.7"/>
+      <circle cx="5.5" cy="20.5" r="1.7"/>
+      <circle cx="18.5" cy="20.5" r="1.7"/>
+      <path d="M12 5.2v4.3"/>
+      <path d="M12 9.5 5.9 19"/>
+      <path d="M12 9.5 18.1 19"/>
+    </symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+    </symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M3 3v18h18"/>
+      <path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+    </symbol>
+    <symbol id="i-map" viewBox="0 0 24 24">
+      <path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/>
+      <path d="M9 3v15"/><path d="M15 6v15"/>
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24">
+      <circle cx="9.5" cy="14.5" r="6.5"/>
+      <path d="M16.2 11.1 21 5.5"/>
+      <path d="M7 6.5c-.6-.9-.6-1.8 0-2.7"/>
+      <path d="M11 6.5c-.6-.9-.6-1.8 0-2.7"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <path d="M12 19v3"/>
+    </symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+      <path d="M9 9h.01"/><path d="M15 9h.01"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24">
+      <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+      <circle cx="5.5" cy="17.5" r="2.5"/>
+      <circle cx="18.5" cy="17.5" r="2.5"/>
+      <path d="M9 17h6"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+      <path d="M4 22h16"/>
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2" y="4" width="20" height="16" rx="2"/>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+    </symbol>
+    <symbol id="i-github" viewBox="0 0 24 24">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+      <path d="M9 18c-4.51 2-5-2-7-2"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-clover" viewBox="0 0 24 24">
+      <circle cx="12" cy="7.2" r="3.4"/>
+      <circle cx="8.6" cy="13.1" r="3.4"/>
+      <circle cx="15.4" cy="13.1" r="3.4"/>
+      <path d="M12 15c0 3-1.5 4.5-4 6.5"/>
+    </symbol>
+    <symbol id="i-building" viewBox="0 0 24 24">
+      <path d="M3 21h18"/>
+      <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/>
+      <path d="M9 21v-4h6v4"/>
+      <path d="M9 7h.01"/><path d="M15 7h.01"/>
+      <path d="M9 11h.01"/><path d="M15 11h.01"/>
+    </symbol>
+    <symbol id="i-gradcap" viewBox="0 0 24 24">
+      <path d="M22 10 12 5 2 10l10 5 10-5z"/>
+      <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+      <path d="M22 10v6"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+    </symbol>
+    <symbol id="i-spain" viewBox="0 0 24 24">
+      <rect x="2" y="6" width="20" height="12" rx="1.5" fill="#AA151B" stroke="none"/>
+      <rect x="2" y="9" width="20" height="6" fill="#F1BF00" stroke="none"/>
+    </symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24">
+      <path d="m12 14 4-4"/>
+      <path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+    </symbol>
+  </svg>
+
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo-ticker" id="nav-logo" aria-label="Joseph Rebagliati Homepage">
+        <span class="ticker-label">NEXT DESTINATION</span>
+        <div class="ticker-board">
+          <div class="ticker-row">
+            <span class="flap" data-target="J">J</span>
+            <span class="flap" data-target="O">O</span>
+            <span class="flap" data-target="S">S</span>
+            <span class="flap" data-target="E">E</span>
+            <span class="flap" data-target="P">P</span>
+            <span class="flap" data-target="H">H</span>
+          </div>
+          <div class="ticker-row">
+            <span class="flap" data-target="R">R</span>
+            <span class="flap" data-target="E">E</span>
+            <span class="flap" data-target="B">B</span>
+            <span class="flap" data-target="A">A</span>
+            <span class="flap" data-target="G">G</span>
+            <span class="flap" data-target="L">L</span>
+            <span class="flap" data-target="I">I</span>
+            <span class="flap" data-target="A">A</span>
+            <span class="flap" data-target="T">T</span>
+            <span class="flap" data-target="I">I</span>
+          </div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#journey" class="nav-link" id="link-journey">Journey Map</a>
+        <a href="#projects" class="nav-link" id="link-projects">Projects</a>
+        <a href="#skills" class="nav-link" id="link-skills">Skills</a>
+        <a href="#experience" class="nav-link" id="link-experience">Experience</a>
+        <a href="#blog" class="nav-link" id="link-blog">Blog</a>
+        <a href="#telemetry" class="nav-link" id="link-telemetry">Telemetry</a>
+        <a href="#interests" class="nav-link" id="link-interests">Beyond the Terminal</a>
+        <a href="#achievements" class="nav-link" id="link-achievements">Credentials</a>
+      </nav>
+      <div class="header-cta">
+        <a href="#contact" class="btn-primary-sm" id="btn-header-contact">Get in Touch</a>
+      </div>
+    </div>
+    <!-- Beautiful Mediterranean blue/gold patterned tile ribbon -->
+    <div class="tile-ribbon"></div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="about">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="status-badge" id="hero-status-pill">
+            <span class="status-dot pulsing"></span>
+            <span class="status-label">Currently Engineering High-Scale Platform Systems</span>
+          </div>
+
+          <h1 class="hero-title" id="main-headline">
+            I build backend platforms that do <span class="text-highlight">what you want</span>, where you can trace the
+            journey from input to output.
+          </h1>
+
+          <p class="hero-subtitle">
+            Software Engineer specializing in AI driven development for compliance-critical APIs, event-driven messaging, and
+            cloud services processing millions of monthly transactions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn-primary" id="btn-hero-explore">Explore Systems</a>
+            <a href="#contact" class="btn-secondary" id="btn-hero-contact">Direct Contact</a>
+          </div>
+        </div>
+
+        <!-- Interactive Telemetry Console / Failover Simulator -->
+        <div class="telemetry-wrapper" id="telemetry">
+          <div class="telemetry-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="card-title">SYSTEMS MONITOR v2.6.5</span>
+              </div>
+              <span class="card-badge" id="telemetry-clock">12:00:00 UTC</span>
+            </div>
+
+            <div class="card-body">
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <span class="metric-label">MONTHLY VOLUME</span>
+                  <span class="metric-value" id="metric-messages">0</span>
+                  <span class="metric-sub">AWS Spring Boot Platform</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">LOAD TEST PEAK</span>
+                  <span class="metric-value" id="metric-tps">0</span>
+                  <span class="metric-sub">Perf Test</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label">MULTI-REGION FAILOVER</span>
+                  <span class="metric-value text-amber" id="metric-rto">Verified</span>
+                  <span class="metric-sub">Tested in Production</span>
+                </div>
+              </div>
+
+              <!-- Map Visualization -->
+              <div class="failover-map-container">
+                <div class="map-label">AWS ACTIVE-PASSIVE MULTI-REGION PIPELINE</div>
+                <div class="pipeline-visual">
+                  <div class="region-node active" id="region-east">
+                    <span class="node-pulse"></span>
+                    <span class="node-name">PRIMARY REGION</span>
+                    <span class="node-status" id="status-east">ACTIVE</span>
+                  </div>
+
+                  <div class="pipeline-flow-path">
+                    <svg width="100%" height="20" class="flow-svg">
+                      <line x1="0" y1="10" x2="100%" y2="10" class="flow-line-bg" />
+                      <line x1="0" y1="10" x2="100%" y2="10" class="flow-line-active" id="flow-line" />
+                    </svg>
+                  </div>
+
+                  <div class="region-node standby" id="region-west">
+                    <span class="node-pulse invisible" id="pulse-west"></span>
+                    <span class="node-name">STANDBY REGION</span>
+                    <span class="node-status" id="status-west">STANDBY</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Controls -->
+              <div class="telemetry-controls">
+                <button class="btn-action-glow" id="btn-trigger-failover">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" />
+                  </svg>
+                  Simulate Live Regional Failover
+                </button>
+                <div class="status-msg" id="failover-status-msg">Click button to trigger failure and re-route traffic
+                </div>
+              </div>
+
+              <!-- Diagnostic Logs -->
+              <div class="terminal-logs">
+                <div class="log-line" id="log-line-1"><span class="log-timestamp">[12:00:25]</span> <span
+                    class="log-tag tag-info">INFO</span> Dual-write synchronization active across active DynamoDB
+                  stores.</div>
+                <div class="log-line" id="log-line-2"><span class="log-timestamp">[12:00:25]</span> <span
+                    class="log-tag tag-info">INFO</span> Spring Boot API tier healthy; event-driven messaging consumers
+                  balanced.</div>
+                <div class="log-line" id="log-line-3"><span class="log-timestamp">[12:00:25]</span> <span
+                    class="log-tag tag-success">OK</span> Splunk dashboards synchronized. New Relic reporting 100%
+                  endpoint accessibility.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Journey Map Section -->
+    <section class="journey-map-section" id="journey">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">A Developer's Journey</h2>
+          <p class="section-desc">
+            Here you can trace my own journey from input to output as a software engineer.
+          </p>
+        </div>
+
+        <div class="map-layout-stack">
+          <!-- Top: Styled Geographical 3D Globe (Full Width + Interactive) -->
+          <div class="map-container-box">
+            <div class="globe-wrapper">
+              <canvas id="globe-canvas" width="650" height="380" class="globe-canvas"></canvas>
+              <div class="globe-instructions">← Drag to rotate globe | Click pins to explore →</div>
+              <div class="globe-chips-container" id="globe-navigation-chips"></div>
+            </div>
+          </div>
+
+          <!-- Bottom: Dynamic Details Card Panel (Horizontal Multi-Column) -->
+          <div class="map-details-box">
+            <div class="details-paper-card" id="map-node-details">
+              <div class="details-card-column col-left">
+                <span class="details-tag" id="details-node-tag">ORIGIN</span>
+                <h3 class="details-title" id="details-node-title">Pacific Northwest</h3>
+              </div>
+              <div class="details-card-column col-center">
+                <p class="details-text" id="details-node-text">
+                  I grew up in Portland and Seattle, spending my time rowing on the water, enjoying the mountains, and
+                  taking road trips down to California.
+                </p>
+              </div>
+              <div class="details-card-column col-right">
+                <div class="details-meta">
+                  <span class="meta-item" id="details-node-meta"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Roots</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Systems Case Studies Section -->
+    <section class="projects-section" id="projects">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Systems Case Studies</h2>
+          <p class="section-desc">Production platform work — led, shipped, and verified live at scale.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Failover Case Study -->
+          <div class="project-card">
+            <div class="project-card-content">
+              <div class="project-tag">RELIABILITY / FAILOVER</div>
+              <h3 class="project-card-title">Multi-Region Failover, Proven Live</h3>
+              <p class="project-card-desc">Led a live production failover exercise, validating
+                rapid recovery objectives against regional infrastructure failure.</p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">Live Failover Tested</span>
+                <span class="tech-tag">Active-Passive Multi-Region</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Database & Messaging Optimization Case Study -->
+          <div class="project-card">
+            <div class="project-card-content">
+              <div class="project-tag">PERFORMANCE / AI WORKFLOWS</div>
+              <h3 class="project-card-title">Database &amp; Messaging Optimization</h3>
+              <p class="project-card-desc">Paired production telemetry with Claude Code to deploy targeted PostgreSQL
+                indexing that cut endpoint latency by 90%+ and reduced DB CPU usage by nearly half, alongside Kafka
+                batch publishing improvements.</p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">90%+ latency cut</span>
+                <span class="tech-tag">PostgreSQL / Kafka</span>
+                <span class="tech-tag">Claude Code</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cross-Account Migration Case Study -->
+          <div class="project-card">
+            <div class="project-card-content">
+              <div class="project-tag">CLOUD MIGRATION</div>
+              <h3 class="project-card-title">Zero-Downtime Cross-Account AWS Migration</h3>
+              <p class="project-card-desc">Orchestrated a secure cross-account migration across multiple active
+                services and their databases, using a DynamoDB dual-write sync strategy to guarantee data consistency
+                through cutover.</p>
+              <div class="project-tech-tags">
+                <span class="tech-tag">Multi-Service</span>
+                <span class="tech-tag">0 downtime</span>
+                <span class="tech-tag">Dual-write sync</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="skills-section" id="skills">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Core Competencies</h2>
+          <p class="section-desc">Filtered by practical usage in high-volume, compliant platform services.</p>
+        </div>
+
+        <div class="skills-filter-container">
+          <button class="filter-tab active" data-filter="all" id="tab-skill-all">All Skills</button>
+          <button class="filter-tab" data-filter="languages" id="tab-skill-lang">Languages</button>
+          <button class="filter-tab" data-filter="cloud" id="tab-skill-cloud">Cloud & Infrastructure</button>
+          <button class="filter-tab" data-filter="tools" id="tab-skill-tools">Frameworks & Tools</button>
+          <button class="filter-tab" data-filter="practices" id="tab-skill-practices">Practices</button>
+        </div>
+
+        <div class="skills-grid" id="skills-display-grid">
+          <!-- Languages -->
+          <div class="skill-card" data-category="languages">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-coffee"/></svg>
+              <h3 class="skill-card-title">Java</h3>
+            </div>
+            <p class="skill-card-desc">The core language of my development, used to build high-scale microservices.</p>
+          </div>
+          <div class="skill-card" data-category="languages">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-snake"/></svg>
+              <h3 class="skill-card-title">Python</h3>
+            </div>
+            <p class="skill-card-desc">Used for webhook integrations, automation scripts, and processing data analytics
+              pipelines.</p>
+          </div>
+          <div class="skill-card" data-category="languages">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-code"/></svg>
+              <h3 class="skill-card-title">TypeScript / JS</h3>
+            </div>
+            <p class="skill-card-desc">Used for building server-side APIs, webhook integrations, Convex integrations,
+              and interactive user interfaces.</p>
+          </div>
+          <div class="skill-card" data-category="languages">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-database"/></svg>
+              <h3 class="skill-card-title">SQL</h3>
+            </div>
+            <p class="skill-card-desc">A core competency for structured querying, transactional validation, database
+              schemas, and performance optimization on relational databases.</p>
+          </div>
+
+          <!-- Cloud & Infra -->
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-layers"/></svg>
+              <h3 class="skill-card-title">AWS ECS & Fargate</h3>
+            </div>
+            <p class="skill-card-desc">Container orchestration, scalable service deployments, and high-availability
+              platform infrastructure.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-lambda"/></svg>
+              <h3 class="skill-card-title">AWS Lambda</h3>
+            </div>
+            <p class="skill-card-desc">Serverless computing and event-driven integrations.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+              <h3 class="skill-card-title">AWS API Gateway</h3>
+            </div>
+            <p class="skill-card-desc">Designing secure, compliance-critical API endpoints, request routing, and
+              granular access gates.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-server"/></svg>
+              <h3 class="skill-card-title">AWS Aurora & RDS</h3>
+            </div>
+            <p class="skill-card-desc">Relational database hosting, automated backups, and scalable PostgreSQL/MySQL
+              instance clusters.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-stream"/></svg>
+              <h3 class="skill-card-title">Kafka Streams</h3>
+            </div>
+            <p class="skill-card-desc">Designing, maintaining, and load-testing event-driven messaging pipelines.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-zap"/></svg>
+              <h3 class="skill-card-title">DynamoDB</h3>
+            </div>
+            <p class="skill-card-desc">NoSQL structures used for low-latency platform APIs, DynamoDB
+              Streams event prototyping, and live migration dual-write mechanisms.</p>
+          </div>
+          <div class="skill-card" data-category="cloud">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-database"/></svg>
+              <h3 class="skill-card-title">Redis</h3>
+            </div>
+            <p class="skill-card-desc">In-memory caching and fast key-value state management supporting low-latency
+              distributed backend services.</p>
+          </div>
+
+          <!-- Frameworks & Tools -->
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+              <h3 class="skill-card-title">Spring Boot</h3>
+            </div>
+            <p class="skill-card-desc">The standard framework for secure, resilient, multi-tenant enterprise
+              microservices.</p>
+          </div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-activity"/></svg>
+              <h3 class="skill-card-title">OpenTelemetry / New Relic</h3>
+            </div>
+            <p class="skill-card-desc">Implementing distributed tracing and platform-level alerting to diagnose
+              bottlenecks across complex microservices.</p>
+          </div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-chart"/></svg>
+              <h3 class="skill-card-title">Splunk</h3>
+            </div>
+            <p class="skill-card-desc">Analyzing high-volume production logs, diagnosing pipeline failures, and
+              constructing real-time operations dashboards.</p>
+          </div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-gauge"/></svg>
+              <h3 class="skill-card-title">JMeter</h3>
+            </div>
+            <p class="skill-card-desc">Performance and load testing distributed communication APIs to verify throughput
+              targets beyond 300+ TPS.</p>
+          </div>
+          <div class="skill-card" data-category="tools">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-code"/></svg>
+              <h3 class="skill-card-title">Claude Code</h3>
+            </div>
+            <p class="skill-card-desc">Pairing agentic codebase context with production telemetry to diagnose bottlenecks,
+              ship targeted fixes, and accelerate delivery.</p>
+          </div>
+
+          <!-- Practices -->
+          <div class="skill-card" data-category="practices">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-map"/></svg>
+              <h3 class="skill-card-title">REST API Design</h3>
+            </div>
+            <p class="skill-card-desc">Designing compliance-critical APIs, granular querying models, and secure
+              authorization gates.</p>
+          </div>
+          <div class="skill-card" data-category="practices">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-gear"/></svg>
+              <h3 class="skill-card-title">CI/CD & Migrations</h3>
+            </div>
+            <p class="skill-card-desc">Zero-downtime database and AWS account migrations, automating Jenkins deployment
+              pipelines.</p>
+          </div>
+          <div class="skill-card" data-category="practices">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <h3 class="skill-card-title">Observability & Resilience</h3>
+            </div>
+            <p class="skill-card-desc">Running real-time production regional failover exercises and writing postmortems
+              to protect uptime.</p>
+          </div>
+          <div class="skill-card" data-category="practices">
+            <div class="skill-icon-group">
+              <svg class="icon skill-icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+              <h3 class="skill-card-title">AI-Assisted Engineering Workflows</h3>
+            </div>
+            <p class="skill-card-desc">Shifting the SDLC left with AI-assisted planning workflows and rapidly prototyping
+              high-throughput ETL and messaging architectures.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section (Timeline) -->
+    <section class="experience-section" id="experience">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Systems & Experience</h2>
+          <p class="section-desc">A career built around engineering high-scale microservices, data pipelines, and cloud
+            platforms.</p>
+        </div>
+
+        <div class="timeline">
+
+          <!-- Capital One Senior -->
+          <div class="timeline-item" id="exp-capital-one-sr">
+            <div class="timeline-date">Feb 2025 - Present</div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="role-title">Senior Associate Software Engineer (Full-Stack Engineer II)</h3>
+                <span class="company-tag">Capital One</span>
+              </div>
+              <div class="team-sub">Multi-Tenant Communication Platform | Dallas, TX</div>
+              <p class="timeline-summary">
+                Serve as a core engineer on a multi-tenant enterprise backend communication platform processing
+                <strong>3,000,000+ monthly messages</strong>, load-tested to <strong>300+ TPS</strong>, across Java
+                and Spring Boot microservices on AWS.
+              </p>
+              <ul class="bullet-list">
+                <li><strong>AI-Assisted Engineering &amp; Architecture Prototyping:</strong> Prototype event-driven
+                  messaging architectures (including DynamoDB Streams) and integrate AI-driven SDLC workflows to scope
+                  and validate high-throughput designs earlier.</li>
+                <li><strong>Performance &amp; Database Optimization:</strong> Paired New Relic and AWS telemetry with
+                  Claude Code to deploy targeted PostgreSQL indexing that cut endpoint latency by <strong>90%+</strong>
+                  and reduced database CPU utilization by nearly half; contributed a batch publishing package that
+                  reduced Kafka API call volume by <strong>30%+</strong>.</li>
+                <li><strong>Cloud Resilience &amp; Zero-Downtime Migrations:</strong> Led live multi-region failover
+                  exercises verifying rapid recovery objectives and orchestrated zero-downtime cross-account AWS
+                  migrations using DynamoDB dual-write synchronization.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Capital One Associate -->
+          <div class="timeline-item" id="exp-capital-one-assoc">
+            <div class="timeline-date">Feb 2024 - Feb 2025</div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="role-title">Associate Software Engineer</h3>
+                <span class="company-tag">Capital One</span>
+              </div>
+              <div class="team-sub">Internal Developer Platform | Dallas, TX</div>
+              <p class="timeline-summary">
+                Supported enterprise developer platform services, focusing on security, framework reliability, and API
+                continuity.
+              </p>
+              <ul class="bullet-list">
+                <li><strong>Platform Security &amp; Upgrades:</strong> Managed vulnerability remediation and Spring Boot
+                  framework upgrades across enterprise microservices.</li>
+                <li><strong>API &amp; Integration Migrations:</strong> Supported core enterprise integration migrations
+                  while preserving seamless API metadata access for platform developers.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Columbia / Intern -->
+          <div class="timeline-item" id="exp-columbia">
+            <div class="timeline-date">May 2022 - Dec 2023</div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="role-title">Software Engineering Intern / RA</h3>
+                <span class="company-tag">Columbia University DESDR</span>
+              </div>
+              <div class="team-sub">Climate Systems Research | New York, NY</div>
+              <p class="timeline-summary">
+                Contributed to open-source climate calibration tooling designed to structure complex environmental
+                telemetry.
+              </p>
+              <ul class="bullet-list">
+                <li><strong>Interactive Tooling:</strong> Shipped features for an interactive rain and vegetation
+                  indexing simulation tool used by global stakeholders to adjust and calibrate payout insurance
+                  thresholds across multiple countries.</li>
+                <li><strong>Education:</strong> Concurrently completed <strong>M.S. in Computer Science</strong> at
+                  Columbia University.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Howey AI -->
+          <div class="timeline-item" id="exp-howey-ai">
+            <div class="timeline-date">Mar 2023 - Jun 2023</div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="role-title">Contract Software Engineer</h3>
+                <span class="company-tag">Howey-AI</span>
+              </div>
+              <div class="team-sub">Remote | New York, NY</div>
+              <ul class="bullet-list">
+                <li><strong>Backend Ingestion Pipeline:</strong> Built a scheduled backend ingestion pipeline in Python
+                  and Convex to collect and structure repository data for downstream analysis.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- EY Transfer Pricing -->
+          <div class="timeline-item" id="exp-ey">
+            <div class="timeline-date">Jul 2018 - Jun 2021</div>
+            <div class="timeline-content">
+              <div class="content-header">
+                <h3 class="role-title">Senior Transfer Pricing Consultant</h3>
+                <span class="company-tag">Ernst & Young (EY)</span>
+              </div>
+              <div class="team-sub">Financial Systems Advisory | Chicago, IL</div>
+              <p class="timeline-summary">
+                Analyzed and ordered complex intercompany financial structures and cross-border cash flows for major
+                enterprise clients.
+              </p>
+              <ul class="bullet-list">
+                <li><strong>Automation project:</strong> Developed a client automation utility for a Fortune 500 entity,
+                  significantly speeding up manual verification runs.</li>
+                <li><strong>Global Coordination:</strong> Managed documentation streams across global EY locations,
+                  leading progress reports and mentoring junior team members.</li>
+                <li><strong>Education:</strong> Holding <strong>B.A. in International Economics</strong>
+                  (Magna Cum Laude) from the University of Notre Dame.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Blog & Engineering Notes Section -->
+    <section class="blog-section" id="blog">
+      <div class="section-container">
+        <div class="blog-header-row">
+          <div class="section-header blog-section-header">
+            <h2 class="section-title">Project Notes &amp; Blog</h2>
+            <p class="section-desc">Deep dives into side projects, cloud architecture, and lessons learned building resilient systems.</p>
+          </div>
+          <div class="blog-results-meta" id="blog-results-meta" aria-live="polite"></div>
+        </div>
+
+        <div class="blog-filter-bar" id="blog-tag-filters" role="group" aria-label="Filter blog posts by tag">
+          <!-- Tag filter pills populated dynamically from blog/posts.js -->
+        </div>
+
+        <div class="blog-grid" id="blog-posts-grid">
+          <!-- Blog post cards populated dynamically from blog/posts.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Beyond the Terminal (Interests Deck) Section -->
+    <section class="interests-section" id="interests">
+      <div class="section-container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Beyond the Terminal</h2>
+          <p class="section-desc">A tactile stack of the things that keep life balanced outside of work. Click the deck
+            or shuffle button to browse.</p>
+        </div>
+
+        <div class="deck-wrapper">
+          <div class="deck-container" id="interests-deck" aria-label="Tactile shuffle deck of hobbies">
+            <!-- Cooking Card -->
+            <div class="deck-card" style="--rand-rot: -2.5deg; --rand-dx: -3px; --rand-dy: -2px;">
+              <svg class="icon card-emoji" aria-hidden="true"><use href="#i-pan"/></svg>
+              <h3 class="card-label">Cooking</h3>
+            </div>
+
+            <!-- Podcasts Card -->
+            <div class="deck-card" style="--rand-rot: 3.2deg; --rand-dx: 4px; --rand-dy: 1px;">
+              <svg class="icon card-emoji" aria-hidden="true"><use href="#i-mic"/></svg>
+              <h3 class="card-label">Podcasts</h3>
+            </div>
+
+            <!-- Comedy Card -->
+            <div class="deck-card" style="--rand-rot: -1.2deg; --rand-dx: -2px; --rand-dy: 3px;">
+              <svg class="icon card-emoji" aria-hidden="true"><use href="#i-smile"/></svg>
+              <h3 class="card-label">Comedy</h3>
+            </div>
+
+            <!-- Coffee Card -->
+            <div class="deck-card" style="--rand-rot: 2.4deg; --rand-dx: 3px; --rand-dy: -1px;">
+              <svg class="icon card-emoji" aria-hidden="true"><use href="#i-coffee"/></svg>
+              <h3 class="card-label">Coffee</h3>
+            </div>
+
+            <!-- Road Trips Card -->
+            <div class="deck-card" style="--rand-rot: -3.5deg; --rand-dx: -4px; --rand-dy: 2px;">
+              <svg class="icon card-emoji" aria-hidden="true"><use href="#i-car"/></svg>
+              <h3 class="card-label">Road Trips</h3>
+            </div>
+          </div>
+
+          <!-- Shuffle CTA Button -->
+          <button class="btn-action-glow btn-shuffle" id="btn-shuffle-deck">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89M9 11l3 3L21 5" />
+            </svg>
+            Shuffle Deck
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials & Achievements Section -->
+    <section class="achievements-section" id="achievements">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Credentials & Achievements</h2>
+          <p class="section-desc">Certified engineering standards and hackathon recognitions.</p>
+        </div>
+
+        <div class="achievements-grid">
+          <!-- AWS Certification Card -->
+          <div class="achievement-card">
+            <div class="achievement-badge-container">
+              <svg class="icon achievement-badge-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            </div>
+            <div class="achievement-info">
+              <span class="achievement-tag">CREDENTIAL</span>
+              <h3 class="achievement-title">AWS Certified Solutions Architect – Associate</h3>
+              <p class="achievement-desc">A standard industry certification covering core AWS services, IAM security
+                policies, VPC networking, and common cloud architectural patterns.</p>
+            </div>
+          </div>
+
+          <!-- Hackathon Achievement Card -->
+          <div class="achievement-card">
+            <div class="achievement-badge-container">
+              <svg class="icon achievement-badge-icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+            </div>
+            <div class="achievement-info">
+              <span class="achievement-tag">HACKATHON ACHIEVEMENT</span>
+              <h3 class="achievement-title">HoyaHacks Game Category Winner</h3>
+              <p class="achievement-desc">Co-created <strong>Cryptopoly</strong> in a team—a dynamic, gamified
+                cryptocurrency trading experience powered by Python data-scraping workers hosted on Google Compute
+                Engine.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Actions -->
+    <section class="contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-box">
+          <h2 class="contact-title">Let's Connect</h2>
+
+          <div class="contact-grid">
+            <!-- Email -->
+            <button class="contact-item-btn" id="btn-copy-email" data-clipboard="jr4162@columbia.edu"
+              aria-label="Copy email address">
+              <svg class="icon contact-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              <div class="contact-info">
+                <span class="contact-label">EMAIL ADDRESS</span>
+                <span class="contact-value">jr4162@columbia.edu</span>
+              </div>
+              <span class="copy-indicator" id="copy-email-status">Copy</span>
+            </button>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/joe-rebagliati" target="_blank" rel="noopener noreferrer"
+              class="contact-item-btn" id="btn-link-linkedin" aria-label="Open LinkedIn Profile">
+              <svg class="icon contact-icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+              <div class="contact-info">
+                <span class="contact-label">LINKEDIN</span>
+                <span class="contact-value">linkedin.com/in/joe-rebagliati</span>
+              </div>
+              <span class="copy-indicator">Visit ↗</span>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/J-Rebs" target="_blank" rel="noopener noreferrer"
+              class="contact-item-btn" id="btn-link-github" aria-label="Open GitHub Profile">
+              <svg class="icon contact-icon" aria-hidden="true"><use href="#i-github"/></svg>
+              <div class="contact-info">
+                <span class="contact-label">GITHUB</span>
+                <span class="contact-value">github.com/J-Rebs</span>
+              </div>
+              <span class="copy-indicator">Visit ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Blog Article Reader Modal -->
+  <div class="blog-modal" id="blog-modal" role="dialog" aria-modal="true" aria-labelledby="blog-modal-title" hidden>
+    <div class="blog-modal-backdrop" id="blog-modal-backdrop"></div>
+    <div class="blog-modal-dialog" role="document">
+      <div class="blog-modal-topbar">
+        <div class="blog-modal-meta" id="blog-modal-meta"></div>
+        <button type="button" class="blog-modal-close" id="blog-modal-close" aria-label="Close article">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+          <span>Close</span>
+        </button>
+      </div>
+      <article class="blog-modal-article">
+        <div class="blog-modal-tags" id="blog-modal-tags"></div>
+        <h2 class="blog-modal-title" id="blog-modal-title"></h2>
+        <p class="blog-modal-summary" id="blog-modal-summary"></p>
+        <figure class="blog-modal-cover" id="blog-modal-cover" hidden>
+          <img id="blog-modal-cover-img" src="" alt="">
+          <figcaption id="blog-modal-cover-caption" hidden></figcaption>
+        </figure>
+        <div class="blog-modal-body" id="blog-modal-body"></div>
+      </article>
+      <nav class="blog-modal-footer-nav" id="blog-modal-nav" aria-label="Post navigation"></nav>
+    </div>
+  </div>
+
+  <!-- Full-size Image Lightbox for Blog Figures -->
+  <div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="Expanded image view" hidden>
+    <div class="blog-lightbox-backdrop" id="blog-lightbox-backdrop"></div>
+    <figure class="blog-lightbox-figure">
+      <button type="button" class="blog-lightbox-close" id="blog-lightbox-close" aria-label="Close enlarged image">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+      <img id="blog-lightbox-img" src="" alt="">
+      <figcaption id="blog-lightbox-caption" hidden></figcaption>
+    </figure>
+  </div>
+
+  <script src="blog/posts.js?v=20261204b"></script>
+  <script src="app.js?v=20261204d"></script>
+</body>
+
+</html>
