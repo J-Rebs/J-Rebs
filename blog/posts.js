@@ -79,7 +79,7 @@ window.BLOG_POSTS = [
       {
         type: 'paragraph',
         text:
-          'Rather than going slow and maybe missing my freeway exit, I can go faster with the help of AI acting as navigation. This does of course depend on AI producing some route that is optimal enough. For things like coding a side project and even in many work contexts, it’s already there.'
+          'Rather than going slow and maybe missing my freeway exit, I can go faster with the help of AI acting as navigation. This does of course depend on AI producing some route that is optimal enough. For coding a side project like this one, it’s already there.'
       },
       {
         type: 'paragraph',
