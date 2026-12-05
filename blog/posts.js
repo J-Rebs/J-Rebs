@@ -69,7 +69,7 @@ window.BLOG_POSTS = [
       {
         type: 'paragraph',
         text:
-          'Does that mean we never learn the map of the world around us? I actually don’t think so. Using navigation makes things faster, but over time if we repeat a route over and over, we can learn the way ourselves. Eventually, we stop using navigation and we may even discover a route that is a bit better than what the navigation app said was optimized. In the end, the route the app gave us wasn’t the best for us (or it might be), but we sure did save a lot of time for a route that was good enough in the meantime.'
+          'Does that mean we never learn the map of the world around us? I actually don’t think so. Using navigation makes things faster, but over time if we repeat a route over and over, we can learn the way ourselves. Eventually, we stop using navigation and we may even discover a route that is a bit better than what the navigation app said was optimized. In the end, the route the app gave us may or may not have been the best for us, but we sure did save a lot of time for a route that was good enough in the meantime.'
       },
       {
         type: 'paragraph',
